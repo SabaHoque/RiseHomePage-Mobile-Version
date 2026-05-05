@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Rise at Seven | Award Winning Search-First Content Marketing Agency</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Editorial+New:ital@0;1&family=Helvetica+Neue:wght@300;400;500;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --lime: #c8f04d;
+    --lime2: #d4f560;
+    --gray: #f5f5f5;
+    --darkgray: #1a1a1a;
+    --text-muted: #888;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', 'Helvetica Neue', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+    font-size: 14px;
+    max-width: 430px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  a { text-decoration: none; color: inherit; }
+
+  /* ===== ANNOUNCEMENT BAR ===== */
+  .announcement-bar {
+    background: var(--black);
+    color: var(--white);
+    padding: 10px 16px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .announcement-bar span { white-space: nowrap; }
+  .announcement-bar .emoji { font-size: 13px; flex-shrink: 0; }
+  .announcement-scroll {
+    display: flex;
+    gap: 40px;
+    animation: marquee 18s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--white);
+    border-bottom: 1px solid #eee;
+    padding: 0 20px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--black);
+    line-height: 1;
+  }
+  .nav-logo span { font-style: italic; }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .nav-cta {
+    background: var(--lime);
+    color: var(--black);
+    padding: 8px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  .hamburger {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--black);
+    transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+    transform-origin: center;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* ===== MOBILE MENU OVERLAY ===== */
+  .menu-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--black);
+    color: var(--white);
+    z-index: 999;
+    transform: translateY(-100%);
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    overflow-y: auto;
+    padding: 80px 28px 40px;
+    max-width: 430px;
+    margin: 0 auto;
+  }
+  .menu-overlay.open { transform: translateY(0); }
+
+  .menu-main-links { margin-bottom: 32px; }
+
+  .menu-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 400;
+    border-bottom: 1px solid #222;
+    cursor: pointer;
+    color: var(--white);
+    position: relative;
+  }
+  .menu-link .arrow {
+    font-size: 18px;
+    transition: transform 0.3s;
+    color: #666;
+  }
+  .menu-link.has-sub.expanded .arrow { transform: rotate(45deg); }
+
+  .menu-submenu {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.4s ease;
+    background: #111;
+    margin: 0 -4px;
+  }
+  .menu-submenu.open { max-height: 400px; }
+
+  .menu-submenu a {
+    display: block;
+    padding: 11px 16px;
+    font-size: 14px;
+    font-family: var(--font-body);
+    color: #bbb;
+    border-bottom: 1px solid #1a1a1a;
+    letter-spacing: 0.01em;
+  }
+  .menu-submenu a:hover { color: var(--lime); }
+
+  .menu-simple-link {
+    display: block;
+    padding: 14px 0;
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 400;
+    border-bottom: 1px solid #222;
+    color: var(--white);
+  }
+
+  .menu-cta-block {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .menu-cta {
+    display: block;
+    background: var(--lime);
+    color: var(--black);
+    text-align: center;
+    padding: 16px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: 2px;
+  }
+  .menu-badge {
+    display: inline-flex;
+    align-items: center;
+    background: #c00;
+    color: white;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    margin-left: 8px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    vertical-align: middle;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    background: var(--black);
+    color: var(--white);
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .hero-images {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 2px;
+    opacity: 0.45;
+  }
+  .hero-img {
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(30%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 32px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--lime);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--lime);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero-headline {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 8px;
+    letter-spacing: 0.01em;
+  }
+  .hero-headline strong {
+    font-weight: 700;
+    font-style: italic;
+    color: var(--white);
+    font-size: 15px;
+  }
+
+  .hero-offices {
+    margin-top: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-awards {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .hero-award-badge {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .hero-recommended {
+    margin-top: auto;
+    padding-top: 20px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ===== PLATFORM LOGOS ===== */
+  .section-category-leaders {
+    background: var(--black);
+    color: var(--white);
+    padding: 40px 22px;
+    border-top: 1px solid #1a1a1a;
+  }
+  .section-category-leaders h2 {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .section-category-leaders h2 em {
+    font-style: normal;
+    font-weight: 700;
+  }
+  .platforms-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    font-weight: 500;
+  }
+
+  .platforms-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: #1a1a1a;
+  }
+  .platform-item {
+    background: #111;
+    padding: 18px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255,0.7);
+  }
+  .platform-item svg { flex-shrink: 0; }
+  .platform-item img {
+    height: 18px;
+    object-fit: contain;
+    filter: brightness(0) invert(1) opacity(0.7);
+    max-width: 60px;
+  }
+
+  /* ===== AGENCY BEHIND ===== */
+  .section-agency {
+    background: var(--white);
+    padding: 40px 22px;
+  }
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+  .clients-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+  .client-logo {
+    height: 28px;
+    object-fit: contain;
+    filter: grayscale(100%);
+    opacity: 0.7;
+  }
+
+  .agency-desc {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .agency-links {
+    display: flex;
+    gap: 12px;
+  }
+  .btn-outline {
+    display: inline-block;
+    border: 1px solid var(--black);
+    padding: 10px 18px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { background: var(--black); color: var(--white); }
+  .btn-filled {
+    display: inline-block;
+    background: var(--black);
+    color: var(--white);
+    padding: 10px 18px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-radius: 2px;
+  }
+
+  /* ===== FEATURED WORK ===== */
+  .section-work {
+    background: var(--black);
+    color: var(--white);
+    padding: 40px 0;
+  }
+  .section-work-header {
+    padding: 0 22px 28px;
+  }
+  .section-work-header h2 {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  .work-scroll-track {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 0 22px 20px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .work-scroll-track::-webkit-scrollbar { display: none; }
+
+  .work-card {
+    flex-shrink: 0;
+    width: 270px;
+    scroll-snap-align: start;
+    background: #111;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+  .work-card-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(20%);
+  }
+  .work-card-body {
+    padding: 14px 16px;
+  }
+  .work-card-cat {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--lime);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .work-card-date {
+    font-size: 9px;
+    color: #555;
+    margin-bottom: 6px;
+  }
+  .work-card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .work-card-desc {
+    font-size: 11px;
+    color: #888;
+    line-height: 1.5;
+  }
+
+  .work-explore {
+    padding: 20px 22px 0;
+  }
+  .btn-lime {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--lime);
+    color: var(--black);
+    padding: 12px 22px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-radius: 2px;
+  }
+
+  /* ===== SERVICES ===== */
+  .section-services {
+    background: var(--white);
+    padding: 40px 0;
+  }
+  .section-services-header {
+    padding: 0 22px 24px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .section-services-header h2 {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.1;
+  }
+  .section-services-header a {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    padding: 0 22px;
+    background: #eee;
+  }
+  .service-card {
+    background: var(--white);
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    aspect-ratio: 1;
+  }
+  .service-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.55);
+    transition: filter 0.3s;
+  }
+  .service-card:hover img { filter: brightness(0.45); }
+  .service-card-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 14px 12px;
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+  }
+
+  /* ===== MARQUEE SECTION ===== */
+  .section-marquee {
+    background: var(--lime);
+    overflow: hidden;
+    padding: 18px 0;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 15s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--black);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+  .marquee-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--black);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ===== ABOUT / PIONEER ===== */
+  .section-about {
+    background: var(--black);
+    color: var(--white);
+    padding: 40px 22px;
+  }
+  .about-eyebrow {
+    font-size: 10px;
+    color: var(--lime);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .about-cards { display: flex; flex-direction: column; gap: 0; }
+  .about-card {
+    padding: 28px 0;
+    border-bottom: 1px solid #1e1e1e;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+  .about-card:last-child { border-bottom: none; }
+  .about-card-text h3 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    font-style: italic;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .about-card-text p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+  }
+  .about-card-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    border-radius: 3px;
+    filter: grayscale(30%);
+  }
+  .about-card:nth-child(even) .about-card-text { order: 2; }
+  .about-card:nth-child(even) .about-card-img { order: 1; }
+
+  /* ===== BLOG ===== */
+  .section-blog {
+    background: var(--white);
+    padding: 40px 22px;
+  }
+  .section-blog-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .section-blog-header h2 {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-style: italic;
+  }
+  .section-blog-header a {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .blog-cards { display: flex; flex-direction: column; gap: 20px; }
+  .blog-card {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 14px;
+    align-items: start;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+  }
+  .blog-card:last-child { border-bottom: none; padding-bottom: 0; }
+  .blog-card-img {
+    width: 100px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 3px;
+  }
+  .blog-card-cat {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 5px;
+  }
+  .blog-card-title {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--black);
+    margin-bottom: 6px;
+  }
+  .blog-card-meta {
+    font-size: 10px;
+    color: #999;
+  }
+
+  /* ===== CTA STRIP ===== */
+  .section-cta {
+    background: var(--lime);
+    padding: 40px 22px;
+    text-align: center;
+  }
+  .section-cta p {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--black);
+    opacity: 0.6;
+    margin-bottom: 8px;
+  }
+  .section-cta h2 {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--black);
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+  .cta-email-form {
+    display: flex;
+    gap: 8px;
+  }
+  .cta-email-form input {
+    flex: 1;
+    padding: 12px 14px;
+    border: 1px solid rgba(0,0,0,0.2);
+    background: rgba(255,255,255,0.6);
+    font-size: 12px;
+    border-radius: 2px;
+    outline: none;
+    font-family: var(--font-body);
+  }
+  .cta-email-form input::placeholder { color: rgba(0,0,0,0.4); }
+  .cta-email-form button {
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    padding: 12px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    white-space: nowrap;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--black);
+    color: var(--white);
+    padding: 40px 22px 24px;
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+
+  .footer-links-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-bottom: 32px;
+  }
+  .footer-col-title {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .footer-col a {
+    display: block;
+    font-size: 12px;
+    color: rgba(255,255,255,0.65);
+    padding: 4px 0;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--lime); }
+
+  .footer-offices {
+    margin-bottom: 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .footer-office {
+    background: #111;
+    padding: 10px 12px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.7);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .footer-office::before {
+    content: '📍';
+    font-size: 10px;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid #1a1a1a;
+    padding-top: 20px;
+    font-size: 10px;
+    color: rgba(255,255,255,0.3);
+    line-height: 1.8;
+  }
+  .footer-bottom a {
+    color: rgba(255,255,255,0.4);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .footer-bottom a:hover { color: var(--lime); }
+  .footer-legal { margin-top: 4px; }
+
+  /* ===== Image placeholder styling ===== */
+  .img-placeholder {
+    width: 100%;
+    height: 100%;
+    background: #1e1e1e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    font-size: 10px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<a class="announcement-bar" href="https://riseatseven.com/multi-channel-search-report-2026-/">
+  <span class="emoji">🚨</span>
+  <div style="overflow:hidden;flex:1">
+    <div class="announcement-scroll">
+      <span>Where are your customers actually searching? Download the report</span>
+      <span>Where are your customers actually searching? Download the report</span>
+      <span>Where are your customers actually searching? Download the report</span>
+      <span>Where are your customers actually searching? Download the report</span>
+    </div>
+  </div>
+</a>
+
+<!-- NAV -->
+<nav>
+  <a href="https://riseatseven.com/" class="nav-logo">Rise <span>at Seven</span></a>
+  <div class="nav-right">
+    <a href="https://riseatseven.com/connect-with-us/" class="nav-cta">Get in touch</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MENU OVERLAY -->
+<div class="menu-overlay" id="menuOverlay">
+  <div class="menu-main-links">
+
+    <div class="menu-link has-sub" onclick="toggleSub(this)">
+      Services +
+      <span class="arrow">+</span>
+      <div class="menu-submenu">
+        <a href="https://riseatseven.com/services/strategy-growth/">Search & Growth Strategy</a>
+        <a href="https://riseatseven.com/services/onsite-seo/">Onsite SEO</a>
+        <a href="https://riseatseven.com/services/content-experience/">Content Experience</a>
+        <a href="https://riseatseven.com/services/b2b-marketing/">B2B Marketing</a>
+        <a href="https://riseatseven.com/services/digital-pr/">Digital PR</a>
+        <a href="https://riseatseven.com/services/social/">Social Media & Campaigns</a>
+        <a href="https://riseatseven.com/services/data-insights/">Data & Insights</a>
+        <a href="https://riseatseven.com/services/social-seo-tiktok-youtube/">Social SEO/Search</a>
+      </div>
+    </div>
+
+    <div class="menu-link has-sub" onclick="toggleSub(this)">
+      International +
+      <span class="arrow">+</span>
+      <div class="menu-submenu">
+        <a href="https://riseatseven.com/international/us-digital-pr/">US Digital PR</a>
+        <a href="https://riseatseven.com/spain-digital-pr/">Spain Digital PR</a>
+        <a href="https://riseatseven.com/germany-digital-pr/">Germany Digital PR</a>
+        <a href="https://riseatseven.com/netherlands-digital-pr/">Netherlands Digital PR</a>
+      </div>
+    </div>
+
+    <div class="menu-link has-sub" onclick="toggleSub(this)">
+      About +
+      <span class="arrow">+</span>
+      <div class="menu-submenu">
+        <a href="https://riseatseven.com/about/">About Us</a>
+        <a href="https://riseatseven.com/meet-the-team/">Meet The Risers</a>
+        <a href="https://riseatseven.com/culture/">Culture</a>
+        <a href="https://riseatseven.com/testimonials/">Testimonials</a>
+      </div>
+    </div>
+
+    <a href="https://riseatseven.com/work/" class="menu-simple-link">
+      Work <span class="menu-badge">25</span>
+    </a>
+    <a href="https://riseatseven.com/careers/" class="menu-simple-link">Careers</a>
+    <a href="https://riseatseven.com/blog/" class="menu-simple-link">Blog</a>
+    <a href="https://riseatseven.com/webinars/" class="menu-simple-link">Webinar</a>
+  </div>
+
+  <div class="menu-cta-block">
+    <a href="https://riseatseven.com/connect-with-us/" class="menu-cta">Get in touch</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-images">
+    <div class="hero-img">
+      <img src="https://rise-atseven.transforms.svdcdn.com/production/images/Screenshot-2025-06-23-at-23.14.49.png?w=400&h=400&q=80&fm=webp&fit=crop" alt="" loading="eager">
+    </div>
+    <div class="hero-img">
+      <img src="https://rise-atseven.transforms.svdcdn.com/production/images/WhatsApp-Image-2025-06-03-at-08.34.50.jpeg?w=400&h=400&q=80&fm=webp&fit=crop" alt="" loading="eager">
+    </div>
+    <div class="hero-img">
+      <img src="https://rise-atseven.transforms.svdcdn.com/production/images/0B5A6875.jpg?w=400&h=400&q=80&fm=webp&fit=crop" alt="" loading="eager">
+    </div>
+    <div class="hero-img">
+      <img src="https://rise-atseven.transforms.svdcdn.com/production/images/Screenshot-2025-06-23-at-22.39.35.png?w=400&h=400&q=80&fm=webp&fit=crop" alt="" loading="eager">
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Search-First Agency</div>
+
+    <p class="hero-headline">
+      Organic media planners creating, distributing & optimising<br>
+      <strong>search-first</strong> content for SEO, Social, PR, AI and LLM search
+    </p>
+
+    <p class="hero-offices">
+      4 Global Offices serving<br>
+      UK, USA (New York) &amp; EU
+    </p>
+
+    <div class="hero-awards">
+      <div class="hero-award-badge">Global Search Awards</div>
+      <div class="hero-award-badge">UK Social Media Awards</div>
+      <div class="hero-award-badge">UK Content Awards</div>
+    </div>
+
+    <p class="hero-recommended">#1 Most recommended content marketing agency</p>
+  </div>
+</section>
+
+<!-- CATEGORY LEADERS -->
+<section class="section-category-leaders">
+  <h2>We Create Category <em>Leaders</em></h2>
+  <p class="platforms-sub">on every searchable platform</p>
+  <div class="platforms-grid">
+    <div class="platform-item">
+      <img src="https://rise-atseven.transforms.svdcdn.com/production/images/Placeholder-logos/gogle.png?w=200&q=80&fm=webp" alt="Google">
+    </div>
+    <div class="platform-item">
+      <img src="https://rise-atseven.transforms.svdcdn.com/production/images/Placeholder-logos/chat-gpt.png?w=200&q=80&fm=webp" alt="ChatGPT">
+    </div>
+    <div class="platform-item">
+      <img src="https://rise-atseven.transforms.svdcdn.com/production/images/Logos/Social/White/gemini.png?w=200&q=80&fm=webp" alt="Gemini">
+    </div>
+    <div class="platform-item">
+      <img src="https://rise-atseven.transforms.svdcdn.com/production/images/Placeholder-logos/tiktok.png?w=200&q=80&fm=webp" alt="TikTok">
+    </div>
+    <div class="platform-item">
+      <img src="https://rise-atseven.transforms.svdcdn.com/production/images/Placeholder-logos/youtube.png?w=200&q=80&fm=webp" alt="YouTube">
+    </div>
+    <div class="platform-item">
+      <img src="https://rise-atseven.transforms.svdcdn.com/production/images/Logos/Social/White/pinterest.png?w=200&q=80&fm=webp" alt="Pinterest">
+    </div>
+    <div class="platform-item">
+      <img src="https://rise-atseven.transforms.svdcdn.com/production/images/Logos/Social/White/giphy.png?w=200&q=80&fm=webp" alt="Giphy">
+    </div>
+    <div class="platform-item">
+      <img src="https://rise-atseven.transforms.svdcdn.com/production/images/Logos/Social/White/reddit.png?w=200&q=80&fm=webp" alt="Reddit">
+    </div>
+    <div class="platform-item">
+      <img src="https://rise-atseven.transforms.svdcdn.com/production/images/Logos/Social/White/amazon.png?w=200&q=80&fm=webp" alt="Amazon">
+    </div>
+  </div>
+</section>
+
+<!-- AGENCY BEHIND -->
+<section class="section-agency">
+  <p class="section-label">The agency behind …</p>
+  <div class="clients-row">
+    <img class="client-logo" src="https://rise-atseven.transforms.svdcdn.com/production/images/Logos/Client/Black/red-bull-logo-black.png?w=200&q=80&fm=webp" alt="Red Bull">
+    <img class="client-logo" src="https://rise-atseven.transforms.svdcdn.com/production/images/Logos/Client/Black/Untitled-design.png?w=200&q=80&fm=webp" alt="Client">
+    <img class="client-logo" src="https://rise-atseven.transforms.svdcdn.com/production/images/Logos/Client/Black/01J76SW385WN4X1CBJWJV7QSAP.png?w=200&q=80&fm=webp" alt="Client">
+    <img class="client-logo" src="https://rise-atseven.transforms.svdcdn.com/production/images/SN.webp?w=200&q=80&fm=webp" alt="Client">
+  </div>
+  <p class="agency-desc">
+    A global team of search-first content marketers engineering semantic relevancy &amp; category signals for both the internet and people.
+  </p>
+  <div class="agency-links">
+    <a href="https://riseatseven.com/about/" class="btn-outline">Our Story</a>
+    <a href="https://riseatseven.com/services/" class="btn-filled">Our Services</a>
+  </div>
+</section>
+
+<!-- FEATURED WORK -->
+<section class="section-work">
+  <div class="section-work-header">
+    <p class="section-label" style="color:rgba(255,255,255,0.4)">Proven Results</p>
+    <h2>Featured Work</h2>
+  </div>
+  <div class="work-scroll-track">
+    <a href="https://riseatseven.com/work/sixt/" class="work-card">
+      <img class="work-card-img" src="https://rise-atseven.transforms.svdcdn.com/production/images/Logos/Client/Black/sixt-1.jpg?w=600&h=400&q=80&fm=webp&fit=crop" alt="SIXT">
+      <div class="work-card-body">
+        <div class="work-card-cat">Car rental</div>
+        <div class="work-card-date">[2023–2025]</div>
+        <div class="work-card-title">SIXT</div>
+        <div class="work-card-desc">An extra 3m clicks regionally through SEO</div>
+      </div>
+    </a>
+    <a href="https://riseatseven.com/work/dojo/" class="work-card">
+      <img class="work-card-img" src="https://rise-atseven.transforms.svdcdn.com/production/images/dojo-go-product-shot-1.jpg?w=600&h=400&q=80&fm=webp&fit=crop" alt="Dojo">
+      <div class="work-card-body">
+        <div class="work-card-cat">Card Machines</div>
+        <div class="work-card-date">[2021–2025]</div>
+        <div class="work-card-title">Dojo — B2B</div>
+        <div class="work-card-desc">A B2B success story for Dojo card machines</div>
+      </div>
+    </a>
+    <a href="https://riseatseven.com/work/jd-sports-/" class="work-card">
+      <img class="work-card-img" src="https://rise-atseven.transforms.svdcdn.com/production/images/maxresdefault_2025-10-22-141838_nmnu.jpg?w=600&h=400&q=80&fm=webp&fit=crop" alt="JD Sports">
+      <div class="work-card-body">
+        <div class="work-card-cat">Trainers</div>
+        <div class="work-card-date">[2025]</div>
+        <div class="work-card-title">JD Sports</div>
+        <div class="work-card-desc">65% up YoY in clicks for JDSports FR, IT, ES</div>
+      </div>
+    </a>
+    <a href="https://riseatseven.com/work/parkdean-resorts-easter-breaks/" class="work-card">
+      <img class="work-card-img" src="https://rise-atseven.transforms.svdcdn.com/production/images/easter-breaks.jpg?w=600&h=400&q=80&fm=webp&fit=crop" alt="Parkdean">
+      <div class="work-card-body">
+        <div class="work-card-cat">Easter Breaks</div>
+        <div class="work-card-date">[2019–2025]</div>
+        <div class="work-card-title">Parkdean Resorts</div>
+        <div class="work-card-desc">Dominating Google and AI search</div>
+      </div>
+    </a>
+    <a href="https://riseatseven.com/work/revolution-beauty/" class="work-card">
+      <img class="work-card-img" src="https://rise-atseven.transforms.svdcdn.com/production/images/Screenshot-2025-06-10-at-12.13.46.png?w=600&h=400&q=80&fm=webp&fit=crop" alt="Revolution Beauty">
+      <div class="work-card-body">
+        <div class="work-card-cat">Beauty Dupes</div>
+        <div class="work-card-date">[2022–2025]</div>
+        <div class="work-card-title">Revolution Beauty</div>
+        <div class="work-card-desc">Building the UK's leading beauty dupe brand</div>
+      </div>
+    </a>
+  </div>
+  <div class="work-explore">
+    <a href="https://riseatseven.com/work/" class="btn-lime">Explore Our Work →</a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section-services">
+  <div class="section-services-header">
+    <h2>Our Services</h2>
+    <a href="https://riseatseven.com/services/">View All →</a>
+  </div>
+  <div class="services-grid">
+    <a href="https://riseatseven.com/services/digital-pr/" class="service-card">
+      <img src="https://rise-atseven.transforms.svdcdn.com/production/images/Screenshot-2025-06-23-at-22.39.35.png?w=400&h=400&q=80&fm=webp&fit=crop" alt="Digital PR">
+      <div class="service-card-label">Digital PR</div>
+    </a>
+    <a href="https://riseatseven.com/services/social/" class="service-card">
+      <img src="https://rise-atseven.transforms.svdcdn.com/production/images/Screenshot-2025-07-01-at-20.31.18.png?w=400&h=400&q=80&fm=webp&fit=crop" alt="Social">
+      <div class="service-card-label">Organic Social & Content</div>
+    </a>
+    <a href="https://riseatseven.com/services/strategy-growth/" class="service-card">
+      <img src="https://rise-atseven.transforms.svdcdn.com/production/images/Screenshot-2025-06-25-at-14.37.50.png?w=400&h=400&q=80&fm=webp&fit=crop" alt="Strategy">
+      <div class="service-card-label">Search & Growth Strategy</div>
+    </a>
+    <a href="https://riseatseven.com/services/content-experience/" class="service-card">
+      <img src="https://rise-atseven.transforms.svdcdn.com/production/images/0B5A7499.jpg?w=400&h=400&q=80&fm=webp&fit=crop" alt="Content">
+      <div class="service-card-label">Content Experience</div>
+    </a>
+    <a href="https://riseatseven.com/services/data-insights/" class="service-card">
+      <img src="https://rise-atseven.transforms.svdcdn.com/production/images/e34acc13-be9a-4862-a3bd-95aa2738aeb3.JPG?w=400&h=400&q=80&fm=webp&fit=crop" alt="Data">
+      <div class="service-card-label">Data & Insights</div>
+    </a>
+    <a href="https://riseatseven.com/services/onsite-seo/" class="service-card">
+      <img src="https://rise-atseven.transforms.svdcdn.com/production/images/Screenshot-2025-06-24-at-00.20.47.png?w=400&h=400&q=80&fm=webp&fit=crop" alt="SEO">
+      <div class="service-card-label">Onsite SEO</div>
+    </a>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<section class="section-marquee">
+  <div class="marquee-track">
+    <div class="marquee-item">Chasing Consumers <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Not Algorithms <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Chasing Consumers <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Not Algorithms <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Chasing Consumers <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Not Algorithms <span class="marquee-dot"></span></div>
+  </div>
+</section>
+
+<!-- ABOUT / LEGACY -->
+<section class="section-about">
+  <p class="about-eyebrow">Legacy In The Making</p>
+  <div class="about-cards">
+    <div class="about-card">
+      <div class="about-card-text">
+        <h3>Pioneers</h3>
+        <p>Dedicated to creating the industry narrative that others follow 3 years from now. We paved the path for creative SEO, multi-channel search with Digital PR, and Social Search. On a mission to be the first search-first agency to win a Cannes Lion.</p>
+      </div>
+      <img class="about-card-img" src="https://rise-atseven.transforms.svdcdn.com/production/images/b2087e0cd3f699d3efc76f809ec72a85a6ab378e-1080x1350.jpg?w=400&h=600&q=80&fm=webp&fit=crop" alt="Pioneers">
+    </div>
+    <div class="about-card">
+      <div class="about-card-text">
+        <h3>Award Winning</h3>
+        <p>A roll top bath full of 79 awards. Voted The Drum's best agency outside of London. Official judges for Global Search Awards and Global Content Marketing Awards.</p>
+      </div>
+      <img class="about-card-img" src="https://rise-atseven.transforms.svdcdn.com/production/images/d4df0d30-d590-4e94-9056-9491f4beacba.JPG?w=400&h=600&q=80&fm=webp&fit=crop" alt="Awards">
+    </div>
+    <div class="about-card">
+      <div class="about-card-text">
+        <h3>Speed</h3>
+        <p>Ever heard the saying Early Bird catches the worm? Google is moving fast, but humans are moving faster. We chase consumers, not algorithms. Ideas to result within 60 minutes.</p>
+      </div>
+      <img class="about-card-img" src="https://rise-atseven.transforms.svdcdn.com/production/images/Screenshot-2025-06-23-at-23.15.19.png?w=400&h=600&q=80&fm=webp&fit=crop" alt="Speed">
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="section-blog">
+  <div class="section-blog-header">
+    <h2>What's New</h2>
+    <a href="https://riseatseven.com/blog/">More →</a>
+  </div>
+  <div class="blog-cards">
+    <a href="https://riseatseven.com/blog/global-operations-director-promotion/" class="blog-card">
+      <img class="blog-card-img" src="https://rise-atseven.transforms.svdcdn.com/production/images/0B5A7827.jpg?w=200&h=160&q=80&fm=webp&fit=crop" alt="Blog 1">
+      <div>
+        <div class="blog-card-cat">News</div>
+        <div class="blog-card-title">Ryan McNamara Is Now Rise at Seven's Global Operations Director</div>
+        <div class="blog-card-meta">Carrie Rose · 2 mins</div>
+      </div>
+    </a>
+    <a href="https://riseatseven.com/blog/coneys-chooses-riseatseven-for-demand-brief-2/" class="blog-card">
+      <img class="blog-card-img" src="https://rise-atseven.transforms.svdcdn.com/production/images/3-copy.jpg?w=200&h=160&q=80&fm=webp&fit=crop" alt="Blog 2">
+      <div>
+        <div class="blog-card-cat">Food / Hospitality / Drink</div>
+        <div class="blog-card-title">Rise at Seven Appointed by Coneys to Drive Demand and Retail Growth</div>
+        <div class="blog-card-meta">Ray Saddiq · 2 mins</div>
+      </div>
+    </a>
+    <a href="https://riseatseven.com/blog/noomz-chooses-riseatseven-for-demand-brief/" class="blog-card">
+      <img class="blog-card-img" src="https://rise-atseven.transforms.svdcdn.com/production/images/Noomz1-4.jpg?w=200&h=160&q=80&fm=webp&fit=crop" alt="Blog 3">
+      <div>
+        <div class="blog-card-cat">Food / Hospitality / Drink</div>
+        <div class="blog-card-title">Rise at Seven Appointed by Langtins to drive demand for Noomz</div>
+        <div class="blog-card-meta">Carrie Rose · 2 mins</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<section class="section-cta">
+  <p>Ready to Rise at Seven?</p>
+  <h2>Stay updated with Rise news</h2>
+  <div class="cta-email-form">
+    <input type="email" placeholder="Your email address">
+    <button type="button">Subscribe</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Rise at Seven</div>
+
+  <div class="footer-links-grid">
+    <div class="footer-col">
+      <div class="footer-col-title">Company</div>
+      <a href="https://riseatseven.com/services/">Services</a>
+      <a href="https://riseatseven.com/work/">Work</a>
+      <a href="https://riseatseven.com/about/">About</a>
+      <a href="https://riseatseven.com/culture/">Culture</a>
+      <a href="https://riseatseven.com/meet-the-team/">Meet The Risers</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Resources</div>
+      <a href="https://riseatseven.com/testimonials/">Testimonials</a>
+      <a href="https://riseatseven.com/blog/">Blog</a>
+      <a href="https://riseatseven.com/webinars/">Webinars</a>
+      <a href="https://riseatseven.com/careers/">Careers</a>
+      <a href="https://riseatseven.com/contact/">Contact</a>
+    </div>
+  </div>
+
+  <div class="footer-offices">
+    <a href="https://g.co/kgs/4Br7JaS" class="footer-office">Sheffield</a>
+    <a href="https://g.co/kgs/9vh5imK" class="footer-office">Manchester</a>
+    <a href="https://g.co/kgs/hsv6LhR" class="footer-office">London</a>
+    <a href="https://g.co/kgs/NxzhAKU" class="footer-office">New York</a>
+  </div>
+
+  <div class="footer-bottom">
+    <div>© 2025 Rise at Seven Ltd. All rights reserved</div>
+    <div class="footer-legal">
+      Company Number 11955187 · VAT Registered GB 322402945
+    </div>
+    <div style="margin-top:8px;display:flex;gap:16px;flex-wrap:wrap;">
+      <a href="https://riseatseven.com/privacy-policy/">Privacy Policy</a>
+      <a href="https://riseatseven.com/terms-conditions/">Terms & Conditions</a>
+      <a href="https://madebyshape.co.uk">Website by MadeByShape</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const overlay = document.getElementById('menuOverlay');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    overlay.classList.toggle('open');
+    document.body.style.overflow = overlay.classList.contains('open') ? 'hidden' : '';
+  });
+
+  function toggleSub(el) {
+    const sub = el.querySelector('.menu-submenu');
+    const isOpen = sub.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.menu-submenu.open').forEach(s => s.classList.remove('open'));
+    document.querySelectorAll('.menu-link.expanded').forEach(l => l.classList.remove('expanded'));
+    if (!isOpen) {
+      sub.classList.add('open');
+      el.classList.add('expanded');
+    }
+  }
+</script>
+</body>
+</html>
